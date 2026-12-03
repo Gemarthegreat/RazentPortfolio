@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Razent John Linteja | Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8fbf8;
+            color: #263b30;
+            line-height: 1.6;
+        }
+
+        header {
+            background: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px #0000000d;
+        }
+
+        .logo {
+            color: #247747;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #344b3d;
+            margin-left: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #299653;
+        }
+
+        section {
+            padding: 75px 10%;
+        }
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 45px;
+            background: white;
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e5f5e9;
+            color: #247747;
+            padding: 8px 17px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.15;
+            color: #1c3828;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: #299653;
+        }
+
+        .hero p {
+            color: #68776d;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #27864b;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #1c6638;
+        }
+
+        .profile {
+            width: 280px;
+            height: 330px;
+            background: #e4f3e7;
+            border: 9px solid white;
+            outline: 2px solid #b8ddc2;
+            border-radius: 140px 140px 25px 25px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .profile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            color: #247747;
+            font-size: 32px;
+        }
+
+        .section-title p {
+            color: #849087;
+            font-size: 14px;
+        }
+
+        .about {
+            background: #f0f7f1;
+        }
+
+        .about-content {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            border-left: 5px solid #299653;
+            max-width: 850px;
+            margin: auto;
+            box-shadow: 0 5px 20px #193d2410;
+        }
+
+        .education-card,
+        .skill-card,
+        .project-card,
+        .contact-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px #193d2410;
+        }
+
+        .education-card {
+            max-width: 700px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .education-card h3,
+        .project-card h3 {
+            color: #247747;
+            margin-bottom: 8px;
+        }
+
+        .education-card p,
+        .project-card p {
+            color: #718077;
+        }
+
+        .skills {
+            background: #f0f7f1;
+        }
+
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .skill-card {
+            text-align: center;
+            font-weight: bold;
+            color: #247747;
+            border-bottom: 4px solid #8ac99b;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .project-card {
+            border-top: 4px solid #299653;
+        }
+
+        .project-number {
+            color: #8ac99b;
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .contact {
+            background: #f0f7f1;
+        }
+
+        .contact-card {
+            max-width: 650px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .contact-card p {
+          -align: center;
+        }
+
+        .contact-card p {
+            margin: 12px 0;
+            color: #586a5e;
+        }
+
+        .contact-card a {
+            color: #247747;
+            text-decoration: none;
+        }
+
+        footer {
+            background: #1c3828;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0;
+                font-size: 12px;
+            }
+
+            section {
+                padding: 55px 7%;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 55px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .profile {
+                width: 220px;
+                height: 260px;
+            }
+
+            .skill-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">RJL.</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-text">
+        <span class="tag">WELCOME TO MY PORTFOLIO</span>
+        <h1>Hello, I'm<br><span>RAZENT JOHN LINTEJA</span></h1>
+        <p>
+            A 4th Year Bachelor of Science in Information Technology
+            student passionate about technology, web development,
+            and learning new skills.
+        </p>
+        <a href="#about" class="btn">Discover More</a>
+    </div>
+
+    <div class="profile">
+        <img src="profile.jpg" alt="My Profile Photo">
+    </div>
+</section>
+
+<section class="about" id="about">
+    <div class="section-title">
+        <h2>About Me</h2>
+        <p>Get to know me</p>
+    </div>
+
+    <div class="about-content">
+        <p>
+            My name is <strong>Razent John Linteja</strong>.
+            I am a 4th Year Bachelor of Science in Information
+            Technology student. I am interested in technology,
+            computer systems, and web development. I continuously
+            develop my knowledge and skills to become a better
+            IT professional in the future.
+        </p>
+    </div>
+</section>
+          <section id="education">
+    <div class="section-title">
+        <h2>Education</h2>
+        <p>My academic background</p>
+    </div>
+
+    <div class="education-card">
+        <h3>Bachelor of Science in Information Technology</h3>
+        <p>4th Year College Student</p>
+        <p>[Your School Name]</p>
+    </div>
+</section>
+
+<section class="skills" id="skills">
+    <div class="section-title">
+        <h2>My Skills</h2>
+        <p>Knowledge and abilities</p>
+    </div>
+
+    <div class="skill-grid">
+        <div class="skill-card">HTML</div>
+        <div class="skill-card">CSS</div>
+        <div class="skill-card">Web Design</div>
+        <div class="skill-card">Computer Skills</div>
+        <div class="skill-card">Problem Solving</div>
+        <div class="skill-card">Teamwork</div>
+    </div>
+</section>
+
+<section id="projects">
+    <div class="section-title">
+        <h2>My Projects</h2>
+        <p>Academic and personal projects</p>
+    </div>
+
+    <div class="project-grid">
+        <div class="project-card">
+            <div class="project-number">01</div>
+            <h3>CaterServe</h3>
+            <p>
+                A Web-based Online Catering Management System
+                for Event Coordination and Financial Analytics.
+            </p>
+        </div>
+
+        <div class="project-card">
+            <div class="project-number">02</div>
+            <h3>Web Development Activities</h3>
+            <p>
+                Academic activities and practice projects
+                focused on HTML, CSS, and website development.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <div class="section-title">
+        <h2>Contact Me</h2>
+        <p>Let's connect</p>
+    </div>
+
+    <div class="contact-card">
+        <p><strong>Name:</strong> Razent John Linteja</p>
+        <p><strong>Email:</strong> [Your Email Address]</p>
+        <p><strong>Facebook:</strong> [Your Facebook Link]</p>
+        <p><strong>Location:</strong> Philippines</p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Razent John Linteja | Personal Portfolio</p>
+</footer>
+
+</body>
+</html>
